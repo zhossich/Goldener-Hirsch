@@ -1,4 +1,6 @@
 package com.goldenerhirsch.model;
 
-public enum SeatStatus { AVAILABLE, RESERVED, OCCUPIED
+// Броньның уақыты келгенде RESERVED орнына OCCUPIED көрсетіледі.
+public enum SeatStatus {
+    AVAILABLE, RESERVED, OCCUPIED
 }

@@ -1,6 +1,7 @@
 package com.goldenerhirsch.model;
 
-public record Dish (String id, String category, String name, int priceCents) {
+// 600 цент = 6 еуро. Бүтін сандарды қосқанда дөңгелектеу қатесі болмайды.
+public record Dish(String id, String category, String name, int priceCents) {
 
     public Dish {
         if (id == null || id.isBlank()) {

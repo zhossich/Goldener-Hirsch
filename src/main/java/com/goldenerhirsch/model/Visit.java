@@ -1,7 +1,9 @@
 package com.goldenerhirsch.model;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Visit {
     private final String code;
@@ -14,10 +16,15 @@ public class Visit {
     private final String kind;
     private final long createdAtEpochMs;
     private final List<Order> orders = new ArrayList<>();
+    // Бір сұрау қайта жіберілсе, оның бастапқы дерегін осы жерден салыстырамыз.
+    private final Map<String, List<String>> requests = new LinkedHashMap<>();
 
     public Visit(String code, String guestName, String email, String serviceDate, String arrivalTime, List<String> seatIds, int tableId, String kind, long createdAtEpochMs) {
         if (code == null || code.isBlank()) {
             throw new IllegalArgumentException("Visit code must not be blank");
+        }
+        if (guestName == null || guestName.isBlank()) {
+            throw new IllegalArgumentException("Guest name must not be blank");
         }
         this.code = code;
         this.guestName = guestName.trim();
@@ -72,6 +79,23 @@ public class Visit {
 
     public int getPartySize() {
         return seatIds.size();
+    }
+
+    public Map<String, List<String>> getRequests() {
+        return Map.copyOf(requests);
+    }
+
+    public void rememberRequest(String key, List<String> fields) {
+        requests.put(key, List.copyOf(fields));
+    }
+
+    // Тапсырысты көшірмеге қосамыз. Файлға жазу сәтсіз болса, сақталған визит өзгермейді.
+    public Visit copy() {
+        Visit copy = new Visit(code, guestName, email, serviceDate, arrivalTime,
+                seatIds, tableId, kind, createdAtEpochMs);
+        copy.orders.addAll(orders);
+        copy.requests.putAll(requests);
+        return copy;
     }
 
     public void addOrder(Order order) {

@@ -1,6 +1,7 @@
 package com.goldenerhirsch.model;
 import java.util.List;
 
+// Егер үстелде төрт орын болса, capacity() төртті қайтарады.
 public record DiningTable(int id, String name, List<Seat> seats) {
 
     public DiningTable {
@@ -13,6 +14,7 @@ public record DiningTable(int id, String name, List<Seat> seats) {
         if (seats == null || seats.isEmpty()) {
             throw new IllegalArgumentException("Table must have at least one seat");
         }
+        // Бастапқы тізімді кейін өзгертсе де, осы үстелдің орындары сақталады.
         seats = List.copyOf(seats);
     }
 

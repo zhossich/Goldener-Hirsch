@@ -1,5 +1,6 @@
 package com.goldenerhirsch.model;
 
+// Мысалы, "1-4" дегеніміз бірінші үстелдің төртінші орны.
 public record Seat(String id, int tableId, int number) {
 
     public Seat {

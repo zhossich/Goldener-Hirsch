@@ -15,6 +15,7 @@ public record OrderItem(String dishId, String dishName, int unitPriceCents, int 
             throw new IllegalArgumentException("Quantity must be between 1 and 12");
         }
     }
+    // Бір эспрессо 600 цент болса, үш эспрессоның жолдық сомасы 1800 цент.
     public int lineTotalCents() {
         return unitPriceCents * quantity;
     }

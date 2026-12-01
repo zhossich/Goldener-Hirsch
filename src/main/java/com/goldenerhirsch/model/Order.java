@@ -2,7 +2,8 @@ package com.goldenerhirsch.model;
 import java.util.List;
 
 public record Order(String code, String visitCode, List<OrderItem> items, String instructions, long createdAtEpochMs) {
-    public Order{
+    // items бос болса, тапсырыстың өзін құру мүмкін емес.
+    public Order {
         if ( code == null || code.isBlank()) {
             throw new IllegalArgumentException("Order code must not be blank");
         }
@@ -20,6 +21,7 @@ public record Order(String code, String visitCode, List<OrderItem> items, String
         }
         items = List.copyOf(items);
     }
+    // Әр жолдың сомасын бір рет қосамыз. 2 × 600 және 1 × 700 болса, нәтиже 1900.
     public int totalCents() {
         int sum = 0;
         for (OrderItem item : items) {

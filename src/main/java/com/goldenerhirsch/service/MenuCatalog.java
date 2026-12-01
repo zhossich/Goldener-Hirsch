@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public class MenuCatalog {
 
+    // ID арқылы бағаны табамыз. LinkedHashMap мәзірдің бастапқы ретін сақтайды.
     private final Map<String, Dish> dishesById = new LinkedHashMap<>();
 
     public MenuCatalog() {
@@ -58,5 +59,12 @@ public class MenuCatalog {
 
     public Optional<Dish> findById(String id) {
         return Optional.ofNullable(dishesById.get(id));
+    }
+
+    // "Suppen" берілсе, filter тек сол санаттағы үш сорпаны өткізеді.
+    public List<Dish> findByCategory(String category) {
+        return dishesById.values().stream()
+                .filter(dish -> dish.category().equalsIgnoreCase(category))
+                .toList();
     }
 }

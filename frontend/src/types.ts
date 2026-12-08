@@ -1,0 +1,12 @@
+export type SeatStatus = 'available' | 'occupied' | 'reserved';
+export type Availability = Record<string, SeatStatus>;
+export type Mode = 'reserve' | 'order';
+export type Panel = 'seats' | 'guest' | 'menu' | 'cart' | 'card' | 'visits' | null;
+export type Slot = { date: string; time: string };
+export type Cart = Record<string, number>;
+export type Place = Slot & { seats: string[]; party: number };
+export type Item = { id: string; name: string; price: number; quantity: number };
+export type Order = { code: string; items: Item[]; instructions: string; total: number; status: 'Scheduled'|'Received'|'Preparing'|'Ready'; createdAt: number };
+export type Settings = { tableside: boolean; confirmationEmail: boolean };
+export type EmailStatus = 'accepted' | 'disabled' | 'sending' | 'unavailable';
+export type Visit = Slot & { code: string; name: string; until: string; seats: string[]; party: number; table: number; kind: string; expired: boolean; canOrder: boolean; emailStatus?: EmailStatus; orders: Order[]; demo: true };
